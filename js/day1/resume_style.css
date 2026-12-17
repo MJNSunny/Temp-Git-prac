@@ -1,0 +1,194 @@
+/* Bootstrap 위에 덮어쓰는 커스텀 CSS (Bootstrap 다음에 로드됨) */
+
+:root {
+    --navy: #14274a;
+    --teal: #2a9db0;
+    --sky: #eaf4f7;
+    --gold: #e0a526;
+    --line: #c9dde3;
+    --nav-h: 58px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.7;
+    background: var(--sky);
+}
+
+/* ===== Navbar ===== */
+.resume-nav {
+    background: var(--navy);
+    border-bottom: 3px solid var(--gold);
+}
+
+.resume-nav .navbar-brand {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.resume-nav .nav-link:hover,
+.resume-nav .nav-link:focus-visible {
+    color: var(--gold);
+}
+
+/* ===== Header / Footer ===== */
+.site-header {
+    background: linear-gradient(var(--navy), #1d3a6b);
+}
+
+.site-footer {
+    background: var(--navy);
+    font-size: 0.85rem;
+}
+
+/* ===== 전체 레이아웃: CSS Grid ===== */
+.resume-grid {
+    max-width: 960px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas:
+        "profile profile"
+        "hobby   career"
+        "contact contact";
+    gap: 24px;
+}
+
+.area-profile { grid-area: profile; }
+.area-hobby   { grid-area: hobby; }
+.area-career  { grid-area: career; }
+.area-contact { grid-area: contact; }
+
+.resume-card {
+    scroll-margin-top: calc(var(--nav-h) + 16px);
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--teal);
+    border-radius: 8px;
+}
+
+.resume-card h2 {
+    color: var(--navy);
+}
+
+.resume-card hr {
+    margin: 8px 0 16px;
+    color: var(--line);
+    opacity: 1;
+}
+
+/* ===== Profile (Grid) ===== */
+.profile-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    align-items: center;
+    gap: 28px;
+    padding: 24px 28px;
+}
+
+.profile-img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    object-position: top;
+    background: #0d1426;
+    border: 4px solid var(--gold);
+    border-radius: 50%;
+    image-rendering: pixelated;
+}
+
+.tagline {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.info-list {
+    list-style: square;
+    padding-left: 20px;
+    margin-bottom: 14px;
+}
+
+/* ===== Preference (auto-fit Grid) ===== */
+.pref-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.pref-grid li {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 16px;
+    background: var(--sky);
+    border-radius: 6px;
+}
+
+.pref-grid strong {
+    font-size: 0.85rem;
+    color: var(--teal);
+}
+
+/* ===== Bootstrap 버튼 색상 커스텀 ===== */
+.btn-teal {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--teal);
+    --bs-btn-border-color: var(--teal);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--navy);
+    --bs-btn-hover-border-color: var(--navy);
+}
+
+.btn-gold {
+    --bs-btn-color: var(--navy);
+    --bs-btn-bg: var(--gold);
+    --bs-btn-border-color: var(--gold);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--navy);
+    --bs-btn-hover-border-color: var(--navy);
+    font-weight: 700;
+}
+
+.form-control:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 0.2rem rgba(42, 157, 176, 0.25);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 860px) {
+    /* 태블릿 이하: 1열 */
+    .resume-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "profile"
+            "hobby"
+            "career"
+            "contact";
+    }
+}
+
+@media (max-width: 576px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        padding: 18px;
+    }
+
+    .info-list {
+        display: inline-block;
+        text-align: left;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
