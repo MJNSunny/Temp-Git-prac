@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자기소개서</title>
+    <link rel="stylesheet" href="resume_style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a class="brand" href="#top">해적왕</a>
+
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="hamburger" aria-label="메뉴 열기">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <ul class="nav-menu">
+            <li><a href="#profile">프로필</a></li>
+            <li><a href="#hobby">취미</a></li>
+            <li><a href="#career">경력</a></li>
+            <li><a href="#contact">지원하기</a></li>
+        </ul>
+    </nav>
+
+    <header class="site-header" id="top">
+        <h1>Self Introduction</h1>
+    </header>
+
+    <main class="container">
+        <section class="profile card" id="profile">
+            <img class="profile-img" src="해적왕.png" alt="Profile Picture">
+            <div class="profile-info">
+                <p class="tagline">해적왕이 될 나루.</p>
+                <ul class="info-list">
+                    <li>이름: 해적왕</li>
+                    <li>나이: 130살</li>
+                    <li>출생년도: 1443년</li>
+                    <li>성별: 여자</li>
+                    <li>거주지: 조선 팔도 강산 어디든</li>
+                </ul>
+                <a class="repo-link" href="https://www.github.com">내 Repository 바로가기</a>
+            </div>
+        </section>
+
+        <section class="card" id="hobby">
+            <h2>Hobby &amp; Preference</h2>
+            <hr>
+            <ul class="pref-list">
+                <li><strong>취미</strong>산책</li>
+                <li><strong>좋아하는 음식</strong>부대찌개</li>
+                <li><strong>좋아하는 영화</strong>카라멜로</li>
+                <li><strong>좋아하는 책</strong>무민은 채식주의자</li>
+                <li><strong>좋아하는 노래 장르</strong>재즈, 팝송</li>
+            </ul>
+        </section>
+
+        <section class="card" id="career">
+            <h2>Career &amp; Work Experience</h2>
+            <hr>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>회사명</th>
+                            <th>직무</th>
+                            <th>기간</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>무직</td>
+                            <td>백수</td>
+                            <td>1443~1469</td>
+                        </tr>
+                        <tr>
+                            <td>활빈당</td>
+                            <td>의적</td>
+                            <td>1470~1500</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card" id="contact">
+            <h2>Send Cover Letter</h2>
+            <hr>
+            <form class="mail-form" action="">
+                <div class="field">
+                    <label for="emailInput">담당자 이메일</label>
+                    <input id="emailInput" type="email" placeholder="email@example.com">
+                </div>
+                <div class="field">
+                    <label for="companyInput">회사명</label>
+                    <input id="companyInput" type="text" placeholder="(주)Paper Company">
+                </div>
+                <button type="submit">이력서 전송하기</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 해적왕 · 조선 팔도 어디서든 연락 가능</p>
+    </footer>
+</body>
+</html>
