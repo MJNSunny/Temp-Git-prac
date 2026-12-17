@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>암호화폐 가격 변동 추적기</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>암호화폐 가격 변동 추적기</h1>
+        <p id="status" class="status" role="status">
+            <span class="dot"></span><span id="statusText">불러오는 중…</span>
+        </p>
+    </header>
+
+    <main class="app">
+        <div class="toolbar">
+            <div class="tabs" role="tablist">
+                <button class="tab active" role="tab" data-tab="all" aria-selected="true">전체</button>
+                <button class="tab" role="tab" data-tab="fav" aria-selected="false">
+                    관심 <span id="favCount" class="count">0</span>
+                </button>
+            </div>
+            <input id="search" type="search" placeholder="심볼 검색 (예: BTC, BTCUSDT)" autocomplete="off" aria-label="코인 검색">
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="col-fav" scope="col"><span class="sr-only">관심</span></th>
+                        <th class="col-name" scope="col" data-sort="base">코인</th>
+                        <th class="num" scope="col" data-sort="price">현재가 (USDT)</th>
+                        <th class="num" scope="col" data-sort="pct">24h 변동</th>
+                        <th class="num col-hl" scope="col" data-sort="high">24h 고가</th>
+                        <th class="num col-hl" scope="col" data-sort="low">24h 저가</th>
+                        <th class="num col-vol" scope="col" data-sort="quoteVolume">24h 거래대금</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody"></tbody>
+            </table>
+            <p id="empty" class="empty" hidden></p>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
